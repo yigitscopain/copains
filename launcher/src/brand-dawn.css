@@ -121,3 +121,12 @@
 100%{d:path("M578 912H958V919H578ZM578 912H583V926H578ZM953 912H958V926H953ZM578 926H958V933.5H578ZM578 926H583V940H578ZM953 926H958V940H953Z")}}
 .boot-splash.is-playing .dawn-feather{transform-box:fill-box;animation:dawn-feather 483ms linear backwards,dawn-open 248ms 45ms cubic-bezier(.27,.03,.2,1) backwards} @keyframes dawn-open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(-2% 0 0 0)}}
 }
+@media (prefers-reduced-motion: no-preference) {
+  .boot-splash.is-playing .boot-splash-mark {
+    animation: copains-logo-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  @keyframes copains-logo-in {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}

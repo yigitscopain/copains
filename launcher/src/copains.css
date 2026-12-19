@@ -91,13 +91,11 @@ html, body {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
-.copains-shell .brand-vi {
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, var(--accent), var(--copains-accent-2));
-  color: #fff;
+.copains-shell .brand-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .copains-shell .win-controls {

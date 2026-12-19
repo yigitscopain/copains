@@ -36,7 +36,7 @@ html, body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .boot-splash:not(.is-playing) .dawn-sky,
+  .boot-splash:not(.is-playing) .boot-splash-mark,
   .boot-splash:not(.is-playing) .boot-splash-word {
     opacity: 0;
   }

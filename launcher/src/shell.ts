@@ -1017,8 +1017,8 @@ function mountShell(): void {
       <header class="topbar" data-tauri-drag-region>
         <div class="topbar-drag" data-tauri-drag-region>
           <div class="brand" data-tauri-drag-region>
+            <img class="brand-logo" src="/copains-logo.png" alt="" draggable="false" data-tauri-drag-region>
             <span data-tauri-drag-region>copains</span>
-            <span class="brand-vi" data-tauri-drag-region>VI</span>
           </div>
         </div>
         <div class="win-controls" role="group" aria-label="${tx('Window controls')}">

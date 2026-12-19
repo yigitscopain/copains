@@ -36,9 +36,35 @@ fn main() {
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
         println!("cargo:rustc-link-arg-bins=/EXPORT:D3D12SDKVersion,DATA");
         println!("cargo:rustc-link-arg-bins=/EXPORT:D3D12SDKPath,DATA");
+        embed_windows_icon();
     }
     replacements();
     build_id();
+}
+
+/// Embed the same Windows icon used by the launcher in the game executable.
+fn embed_windows_icon() {
+    let icon = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").unwrap())
+        .join("../../launcher/src-tauri/icons/icon.ico");
+    println!("cargo:rerun-if-changed={}", icon.display());
+    println!("cargo:rerun-if-env-changed=RC");
+    let out = PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
+    let rc_file = out.join("copains-icon.rc");
+    let res_file = out.join("copains-icon.res");
+    let icon_path = icon.to_string_lossy().replace('\\', "/");
+    std::fs::write(&rc_file, format!("1 ICON \"{icon_path}\"\n")).expect("write icon resource");
+    let compiler = std::env::var_os("RC").map(PathBuf::from).unwrap_or_else(|| {
+        let kits = Path::new(r"C:\Program Files (x86)\Windows Kits\10\bin");
+        let mut candidates: Vec<_> = std::fs::read_dir(kits).into_iter().flatten().flatten()
+            .map(|entry| entry.path().join("x64").join("rc.exe"))
+            .filter(|path| path.is_file()).collect();
+        candidates.sort();
+        candidates.pop().unwrap_or_else(|| PathBuf::from("rc.exe"))
+    });
+    let status = Command::new(&compiler).arg("/nologo").arg("/fo").arg(&res_file)
+        .arg(&rc_file).status().expect("Windows resource compiler not found; set RC to rc.exe");
+    assert!(status.success(), "Windows icon resource compilation failed");
+    println!("cargo:rustc-link-arg-bin=copains={}", res_file.display());
 }
 
 /// Embeds `VODKA_BUILD_ID` (set by `scripts/build-release.ps1` to the commit
