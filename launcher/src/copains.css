@@ -1,0 +1,466 @@
+/* ============================================================================
+ * Copains Launcher — gtapcopains full-bleed GTA VI stage + glassmorphic modal
+ * ============================================================================ */
+
+:root {
+  --copains-glass: rgba(12, 14, 21, 0.72);
+  --copains-glass-strong: rgba(14, 16, 24, 0.93);
+  --copains-border: rgba(255, 255, 255, 0.14);
+  --copains-border-soft: rgba(255, 255, 255, 0.08);
+  --copains-accent-2: #ff6b4a;
+  --copains-teal: #2dd4bf;
+  --copains-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Full-Window Crossfade Background Artwork */
+.bg-artwork {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1.15s var(--copains-ease), transform 5.5s ease-out;
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.bg-artwork.active {
+  opacity: 1;
+  transform: scale(1.0);
+}
+
+.bg-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, 0.55) 0%, rgba(7, 8, 12, 0.12) 38%, rgba(7, 8, 12, 0.86) 84%, rgba(7, 8, 12, 0.96) 100%),
+    linear-gradient(90deg, rgba(7, 8, 12, 0.72) 0%, rgba(7, 8, 12, 0.18) 55%, transparent 100%);
+}
+
+/* Main Foreground Shell */
+.app-frame.copains-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Minimal Transparent Topbar */
+.copains-shell .topbar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px 0 24px;
+  flex-shrink: 0;
+}
+
+.copains-shell .topbar-drag {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copains-shell .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.copains-shell .brand-vi {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--accent), var(--copains-accent-2));
+  color: #fff;
+}
+
+.copains-shell .win-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.copains-shell .win-btn {
+  width: 32px;
+  height: 30px;
+  border: none;
+  background: rgba(10, 12, 18, 0.45);
+  backdrop-filter: blur(10px);
+  color: var(--fg-muted);
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.copains-shell .win-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.copains-shell .win-btn.close:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+/* Bottom Minimal Controls Stage */
+.bottom-stage {
+  padding: 0 36px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stage-notices {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stage-notices .notice,
+.stage-notices .shader-drawer,
+.stage-notices .callout {
+  background: var(--copains-glass-strong);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--copains-border);
+  border-radius: 12px;
+}
+
+.hero-copy {
+  max-width: 640px;
+}
+
+.hero-title {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.03;
+  color: #fff;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.75);
+  margin: 0;
+}
+
+.hero-sub {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--fg-muted);
+  line-height: 1.5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.control-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.build-select {
+  min-width: 240px;
+  max-width: 340px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 11px;
+  border: 1px solid var(--copains-border);
+  background: var(--copains-glass);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.build-select:hover,
+.build-select:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(16, 19, 29, 0.88);
+}
+
+.build-select option {
+  background: #10131d;
+  color: #fff;
+}
+
+.copains-actionbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copains-shell .launch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.copains-shell .btn-launch {
+  height: 48px;
+  padding: 0 26px;
+  border: none;
+  border-radius: 11px 4px 4px 11px;
+  background: linear-gradient(135deg, var(--accent), var(--copains-accent-2));
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transform: none;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 42%, transparent);
+  transition: transform 0.15s var(--copains-ease), box-shadow 0.15s ease;
+}
+
+.copains-shell .btn-launch > * {
+  transform: none;
+}
+
+.copains-shell .btn-launch:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.copains-shell #launch-more {
+  height: 48px;
+  width: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 4px 11px 11px 4px;
+  background: linear-gradient(135deg, var(--copains-accent-2), var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.copains-shell .btn-settings {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  border: 1px solid var(--copains-border);
+  background: var(--copains-glass);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.16s var(--copains-ease);
+}
+
+.copains-shell .btn-settings:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+}
+
+.copains-shell .foot-status {
+  display: none;
+}
+
+.copains-shell .build-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--fg-muted);
+  margin-left: 6px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Settings & Management Glassmorphic Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  place-items: center;
+  background: rgba(5, 6, 10, 0.74);
+  backdrop-filter: blur(14px);
+}
+
+.modal-backdrop.open {
+  display: grid;
+  animation: copainsFadeIn 0.18s ease;
+}
+
+@keyframes copainsFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.settings-card {
+  width: min(940px, 92vw);
+  height: min(630px, 86vh);
+  border-radius: 16px;
+  background: var(--copains-glass-strong);
+  border: 1px solid var(--copains-border);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--copains-border-soft);
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.modal-header.top {
+  height: auto;
+  padding-top: 12px;
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 6px;
+  position: relative;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.modal-header-actions #rail-update-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--copains-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.modal-header-actions #rail-update-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.modal-header-actions #rail-update-btn .rail-ver {
+  font-family: var(--font-mono);
+  color: var(--fg);
+  opacity: 0.85;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--copains-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.btn-ghost:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.modal-body.canvas {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px;
+  background: transparent;
+}
+
+.modal-body.canvas::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body.canvas::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+
+/* Wallpaper Picker inside Launcher Settings */
+.bg-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bg-thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--copains-border-soft);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.bg-thumb img {
+  width: 34px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.bg-thumb:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.bg-thumb.active {
+  border-color: var(--copains-teal);
+  color: #fff;
+  background: rgba(45, 212, 191, 0.14);
+}
